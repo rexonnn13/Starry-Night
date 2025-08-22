@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starry Night</title>
+  <link rel="stylesheet" href="https://rerofya.github.io/resources/flower.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Poppins', cursive;
+      color: white;
+      text-align: center;
+    }
+
+    .message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 90%;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    /* Tombol Musik Glow */
+    #playButton {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: none;
+      background: #ff0077;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 0 20px #ff0077, 0 0 40px #ff3399, 0 0 60px #ff66cc;
+      animation: glowPulse 1.8s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from {
+        box-shadow: 0 0 10px #ff0077, 0 0 20px #ff3399, 0 0 30px #ff66cc;
+      }
+      to {
+        box-shadow: 0 0 25px #ff0077, 0 0 50px #ff3399, 0 0 75px #ff66cc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="flower-container"></div>
+
+  <div class="message">
+    <p>Semoga kebahagiaan selalu menyertaimu, dan cinta kita semakin indah seiring berjalannya waktu. 💖</p>
+    <p>Malam ini sangat spesial untukmu, dan aku bersyukur bisa menjadi bagian dari kisah indah dalam hidupmu. 🌙💕</p>
+  </div>
+
+  <!-- Tombol Play Glow -->
+  <button id="playButton">▶</button>
+
+  <!-- Audio -->
+  <audio id="bgMusic" src="closer.mp3"></audio>
+
+  <script src="https://rerofya.github.io/resources/flower.js"></script>
+  <script>
+    const playButton = document.getElementById('playButton');
+    const bgMusic = document.getElementById('bgMusic');
+
+    playButton.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        playButton.textContent = '⏸'; // jadi pause
+      } else {
+        bgMusic.pause();
+        playButton.textContent = '▶'; // jadi play
+      }
+    });
+  </script>
+
+</body>
+</html>
